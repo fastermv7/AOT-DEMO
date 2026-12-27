@@ -14,7 +14,7 @@ const buildings=[
 ].map(b=>({...b,d:b.d||120}));
 const target={x:1320,y:320};
 const input={x:0,y:0,jump:false,boost:false,attack:false};
-function resize(){const r=canvas.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,1.5);W=Math.max(1,r.width);H=Math.max(1,r.height);canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);cam.x=(player.x-player.y)*.62-W*.5;cam.y=(player.x+player.y)*.32+player.z-H*.48}
+function resize(){const r=canvas.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,1.5);W=Math.max(1,r.width);H=Math.max(1,r.height);canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);cam.x=(player.x-player.y)*.62;cam.y=(player.x+player.y)*.32-H*.08-player.z}
 addEventListener('resize',resize);resize();
 function iso(x,y,z=0){return {x:(x-y)*.62+W*.5-cam.x,y:(x+y)*.32+H*.42-cam.y-z}}
 function poly(points,fill,stroke){ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1;ctx.stroke()}}
@@ -49,7 +49,7 @@ if(input.boost&&gas>0){gas=Math.max(0,gas-dt*17);const b=nearestBuilding();if(b)
 else{grapple=Math.max(0,grapple-dt*2);gas=Math.min(100,gas+dt*5)}
 player.x=Math.max(40,Math.min(world.w-40,player.x+player.vx*dt));player.y=Math.max(40,Math.min(world.h-40,player.y+player.vy*dt));player.z+=player.vz*dt;player.vz-=430*dt;if(player.z<0){player.z=0;player.vz=0}
 if(input.attack){slashFlash=.18;input.attack=false}slashFlash=Math.max(0,slashFlash-dt);
-cam.x+=(player.x-player.y)*.62-W*.5;cam.y+=(player.x+player.y)*.32+player.z-H*.48;
+const targetCamX=(player.x-player.y)*.62;const targetCamY=(player.x+player.y)*.32-H*.08-player.z;cam.x+=(targetCamX-cam.x)*Math.min(1,dt*8);cam.y+=(targetCamY-cam.y)*Math.min(1,dt*8);
 if(Math.hypot(player.x-target.x,player.y-target.y)<85){done=true;running=false;complete.classList.remove('hidden')}
 gasEl.textContent='GAS '+ '▰'.repeat(Math.ceil(gas/12.5))+'▱'.repeat(8-Math.ceil(gas/12.5));statusEl.textContent=grapple>0?'ODM: GRAPPLING':'ODM: READY';
 }
