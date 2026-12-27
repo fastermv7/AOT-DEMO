@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#090d12">
+<title>Beyond the Last Wall — Demo 0.1</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="game-wrap">
+  <canvas id="game" aria-label="Beyond the Last Wall game"></canvas>
+  <div id="hud">
+    <div class="brand"><span>BEYOND THE LAST WALL</span><small>PROTOTYPE 0.1</small></div>
+    <div class="stats"><span id="gas">GAS ▰▰▰▰▰▰▰▰</span><span id="status">ODM: READY</span></div>
+    <div id="mission">MISSION 01 · REACH THE WATCHTOWER</div>
+    <div id="hint">Move toward a rooftop to auto-grapple.</div>
+  </div>
+  <div id="controls">
+    <div id="stick-area"><div id="stick"><div id="knob"></div></div></div>
+    <div class="right-controls">
+      <button id="boost" aria-label="Boost">BOOST</button>
+      <button id="attack" aria-label="Attack">SLASH</button>
+      <button id="jump" aria-label="Jump">JUMP</button>
+    </div>
+  </div>
+  <div id="start-screen">
+    <div class="panel">
+      <div class="eyebrow">A DARK PIXEL-ART ADVENTURE</div>
+      <h1>BEYOND THE<br>LAST WALL</h1>
+      <p>A breach has opened beyond the eastern district. Reach the watchtower.</p>
+      <button id="start">START DEMO</button>
+      <small>Landscape recommended · Touch controls</small>
+    </div>
+  </div>
+  <div id="complete" class="hidden">
+    <div class="panel"><div class="eyebrow">MISSION COMPLETE</div><h2>THE WATCHTOWER</h2><p>You reached the signal point.</p><button id="again">PLAY AGAIN</button></div>
+  </div>
+</main>
+<script src="game.js"></script>
+</body>
+</html>
