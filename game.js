@@ -14,7 +14,7 @@ const buildings=[
 ].map(b=>({...b,d:b.d||120}));
 const target={x:1320,y:320};
 const input={x:0,y:0,jump:false,boost:false,attack:false};
-function resize(){const r=canvas.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0)}
+function resize(){const r=canvas.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,1.5);W=Math.max(1,r.width);H=Math.max(1,r.height);canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);cam.x=(player.x-player.y)*.62-W*.5;cam.y=(player.x+player.y)*.32+player.z-H*.48}
 addEventListener('resize',resize);resize();
 function iso(x,y,z=0){return {x:(x-y)*.62+W*.5-cam.x,y:(x+y)*.32+H*.42-cam.y-z}}
 function poly(points,fill,stroke){ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1;ctx.stroke()}}
